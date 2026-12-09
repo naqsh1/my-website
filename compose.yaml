@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    volumes:
+      - catalog:/data
+    restart: unless-stopped
+  proxy:
+    image: caddy:2
+    environment:
+      KORTIJN_DOMAIN: ${KORTIJN_DOMAIN:?Set your catalog hostname first}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    restart: unless-stopped
+volumes:
+  catalog:
+  certificates:
